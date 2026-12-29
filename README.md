@@ -16,7 +16,6 @@
 | `codes/combine_images_to_pdf.py` | Stack multiple images into a single PDF. | `Pillow` |
 | `codes/crop_image.py` | Interactive perspective crop of a document image. | `opencv-python`, `numpy` |
 | `codes/crop_video.py` | Trim a video clip without re-encoding. | System `ffmpeg` |
-| `codes/download_youtube_video.py` | Smart YouTube downloader that picks Resolve-friendly formats. | `yt-dlp`, `pandas`, `numpy`, system `ffmpeg` |
 | `codes/extract_images_from_pdf.py` | Pull every embedded image out of a PDF. | `PyMuPDF` |
 | `codes/ffmpeg_compatibility_test.py` | Benchmark FFmpeg encoder/muxer combinations and capture results. | `pandas`, `numpy`, system `ffmpeg` |
 | `codes/improve_document_visibility.py` | Tune thresholds live and export a cleaned-up document PDF. | `opencv-python`, `numpy`, `Pillow` |
@@ -32,7 +31,6 @@
 - `codes/combine_images_to_pdf.py` expects you to edit the `imagenes` list and the output path before running `python codes/combine_images_to_pdf.py`.
 - `codes/crop_image.py` opens an interactive window; click four corners, then press `c` to create `cropped_output.png` or `q` to quit.
 - `codes/crop_video.py` wraps `ffmpeg -ss/-to/-t` to cut clips without transcoding. Supply start/end times or a duration.
-- `codes/download_youtube_video.py` builds download plans from a playlist or single URL, skips already-downloaded items, and remuxes into containers verified as compatible with DaVinci Resolve (using data from `ffmpeg_test/ffmpeg_compatibility.json`).
 - `codes/extract_images_from_pdf.py` can extract every image (`extract_all_images`) or just a single page (`extract_images_from_page`). Outputs go under `out/extracted_images/` by default.
 - `codes/ffmpeg_compatibility_test.py` iterates through codec/muxer combos defined in `SCRIPT_CONFIG`, captures logs in `ffmpeg_test/bin/logs`, and updates lookup tables (`ffmpeg_compatibility.npy` + `.json`) for other tools.
 - `codes/improve_document_visibility.py` denoises a document, lets you experiment with threshold sliders, and saves the result as `document_enhanced.pdf` when you press `p`.
